@@ -1,0 +1,7 @@
+# pi 运行产物：探测缓存与密钥绝不进仓库
+.pi/xmu-models.cache.json
+.pi/xmu.key
+
+node_modules/
+*.log
+.DS_Store

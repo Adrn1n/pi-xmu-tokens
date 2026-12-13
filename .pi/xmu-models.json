@@ -1,0 +1,20 @@
+{
+  "baseUrl": "https://token.xmu.edu.cn/v1",
+  "ttlHours": 168,
+  "probe": true,
+  "probeLevels": false,
+  "forward": null,
+  "overrides": {
+    "deepseek-v4.1-flash": {
+      "reasoning": true,
+      "thinkingFormat": "deepseek",
+      "cost": { "input": 0, "output": 0 },
+      "note": "示例：人工实测结论永远优先于自动探测。cost 按贵校平台公示价填写（元/百万 tokens），本文件价格为占位。"
+    },
+    "local": {
+      "reasoning": false,
+      "cost": { "input": 0, "output": 0 }
+    }
+  },
+  "prices": {}
+}
