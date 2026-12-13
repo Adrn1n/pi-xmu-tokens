@@ -127,7 +127,7 @@ node scripts/test-xmu-extension.mjs
 
 ### License
 
-[MIT](./LICENSE)
+Released under the [GNU General Public License v3.0](./LICENSE).
 
 ---
 
@@ -255,6 +255,6 @@ node scripts/test-xmu-extension.mjs
 
 54 项断言，覆盖：首次探测 / 缓存命中 / 格式命中与拒收隐藏 / off 不可关 / 强度档位探测（openai 与 deepseek）/ 隧道自动感知（直连、转发、非回环主机、坏证书 fail-safe）/ 断网降级 / 无密钥跳过 / 无配置文件全默认。
 
-### License
+### 许可
 
-[MIT](./LICENSE)
+基于 [GNU 通用公共许可证 v3.0（GPL-3.0）](./LICENSE) 开源。

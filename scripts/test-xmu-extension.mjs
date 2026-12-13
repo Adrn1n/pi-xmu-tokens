@@ -1,5 +1,21 @@
-// 词元平台项目级扩展 —— 逻辑单测（mock fetch，不出网络；仅场景 L/O 起本地假上游做真链路验证）
+// xmu-models 扩展逻辑单测（mock fetch，不出网络；仅场景 L/O 起本地假上游做真链路验证）
 // 运行：node scripts/test-xmu-extension.mjs（需 Node >= 22 与 openssl）
+//
+// Copyright (C) 2026 pi-xmu-tokens contributors
+// SPDX-License-Identifier: GPL-3.0
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, version 3 of the License.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
 import { mkdtempSync, mkdirSync, copyFileSync, writeFileSync, readFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
