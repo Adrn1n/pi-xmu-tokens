@@ -88,24 +88,24 @@ export XMU_TUNNEL_HOST=172.17.0.1    # or in .pi/xmu-models.json: "forward": { "
 
 `.pi/xmu-models.json` (**all fields optional** — without this file everything runs on automatic defaults):
 
-| Field | Default | Description |
-| --- | --- | --- |
-| `baseUrl` | `https://token.xmu.edu.cn/v1` | Platform entry point |
-| `ttlHours` | `168` | Probe cache TTL in hours |
-| `probe` | `true` | `false` = never probe; unknown models register as non-thinking (for determinism) |
-| `probeLevels` | `false` | `true` = probe effort levels one by one (costs some tokens, off by default) |
-| `forward` | `null` | Tunnel overrides: `host` / `tunnelPort` / `upstream` / `listen` / `ca`. Unset = fully automatic |
-| `overrides` | `{}` | Human-measured conclusions (always beat probing): `reasoning`, `thinkingFormat`, `thinkingLevelMap`, `contextWindow`, `maxTokens`, `cost` (per million tokens), `note` |
-| `prices` | `{}` | Standalone prices when you do not want to touch `overrides` |
+| Field         | Default                       | Description                                                                                                                                                            |
+| ------------- | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baseUrl`     | `https://token.xmu.edu.cn/v1` | Platform entry point                                                                                                                                                   |
+| `ttlHours`    | `168`                         | Probe cache TTL in hours                                                                                                                                               |
+| `probe`       | `true`                        | `false` = never probe; unknown models register as non-thinking (for determinism)                                                                                       |
+| `probeLevels` | `false`                       | `true` = probe effort levels one by one (costs some tokens, off by default)                                                                                            |
+| `forward`     | `null`                        | Tunnel overrides: `host` / `tunnelPort` / `upstream` / `listen` / `ca`. Unset = fully automatic                                                                        |
+| `overrides`   | `{}`                          | Human-measured conclusions (always beat probing): `reasoning`, `thinkingFormat`, `thinkingLevelMap`, `contextWindow`, `maxTokens`, `cost` (per million tokens), `note` |
+| `prices`      | `{}`                          | Standalone prices when you do not want to touch `overrides`                                                                                                            |
 
 Environment variables:
 
-| Variable | Description |
-| --- | --- |
-| `XMU_API_KEY` | API key (or write it to `.pi/xmu.key`) |
+| Variable          | Description                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| `XMU_API_KEY`     | API key (or write it to `.pi/xmu.key`)                                                |
 | `XMU_TUNNEL_HOST` | Host running the tunnel (default `127.0.0.1`; in Docker set it to the host bridge IP) |
-| `XMU_TUNNEL_PORT` | Local tunnel port (default `8444`) |
-| `XMU_BASE_URL` | Platform entry point override |
+| `XMU_TUNNEL_PORT` | Local tunnel port (default `8444`)                                                    |
+| `XMU_BASE_URL`    | Platform entry point override                                                         |
 
 Command: `/xmu-reprobe` — clears the probe cache and re-probes in the background; takes effect after restarting pi (useful when the platform's model list changes).
 
@@ -218,24 +218,24 @@ export XMU_TUNNEL_HOST=172.17.0.1    # 或在 .pi/xmu-models.json 写 "forward":
 
 `.pi/xmu-models.json`（**全部字段可选**——没有这个文件时一切走默认自动）：
 
-| 字段 | 默认 | 说明 |
-| --- | --- | --- |
-| `baseUrl` | `https://token.xmu.edu.cn/v1` | 平台入口 |
-| `ttlHours` | `168` | 探测缓存有效期（小时） |
-| `probe` | `true` | `false` = 完全不探测，未知模型一律按无思考注册（要确定性时用） |
-| `probeLevels` | `false` | `true` = 逐档探测强度档位（多花一些 token，默认关） |
-| `forward` | `null` | 隧道参数覆盖：`host` / `tunnelPort` / `upstream` / `listen` / `ca`。不配置 = 全默认自动感知 |
-| `overrides` | `{}` | 人工实测结论（永远优先于探测）：`reasoning`、`thinkingFormat`、`thinkingLevelMap`、`contextWindow`、`maxTokens`、`cost`（元/百万 tokens）、`note` |
-| `prices` | `{}` | 不想动 overrides 时，单独填价格 |
+| 字段          | 默认                          | 说明                                                                                                                                              |
+| ------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `baseUrl`     | `https://token.xmu.edu.cn/v1` | 平台入口                                                                                                                                          |
+| `ttlHours`    | `168`                         | 探测缓存有效期（小时）                                                                                                                            |
+| `probe`       | `true`                        | `false` = 完全不探测，未知模型一律按无思考注册（要确定性时用）                                                                                    |
+| `probeLevels` | `false`                       | `true` = 逐档探测强度档位（多花一些 token，默认关）                                                                                               |
+| `forward`     | `null`                        | 隧道参数覆盖：`host` / `tunnelPort` / `upstream` / `listen` / `ca`。不配置 = 全默认自动感知                                                       |
+| `overrides`   | `{}`                          | 人工实测结论（永远优先于探测）：`reasoning`、`thinkingFormat`、`thinkingLevelMap`、`contextWindow`、`maxTokens`、`cost`（元/百万 tokens）、`note` |
+| `prices`      | `{}`                          | 不想动 overrides 时，单独填价格                                                                                                                   |
 
 环境变量：
 
-| 变量 | 说明 |
-| --- | --- |
-| `XMU_API_KEY` | API Key（也可写 `.pi/xmu.key` 文件） |
+| 变量              | 说明                                                             |
+| ----------------- | ---------------------------------------------------------------- |
+| `XMU_API_KEY`     | API Key（也可写 `.pi/xmu.key` 文件）                             |
 | `XMU_TUNNEL_HOST` | 隧道所在主机（默认 `127.0.0.1`；Docker 容器场景填宿主机网桥 IP） |
-| `XMU_TUNNEL_PORT` | 隧道本地端口（默认 `8444`） |
-| `XMU_BASE_URL` | 平台入口覆盖 |
+| `XMU_TUNNEL_PORT` | 隧道本地端口（默认 `8444`）                                      |
+| `XMU_BASE_URL`    | 平台入口覆盖                                                     |
 
 命令：`/xmu-reprobe` —— 清除探测缓存并后台重新探测，重启 pi 生效（平台模型列表变化后用）。
 
